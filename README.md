@@ -18,14 +18,14 @@ node tests/score.test.js
 # import workflow/lead-automation.json into n8n (docker compose up)
 ```
 
-## Live demo
+## Live app
 GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/n8n-lead-automation/
 
 ## Research references
 - https://leadchaser.ai/pipeline-leakage-where-your-inbound-leads-actually-die-and-how-ai-prevents-it
 - https://warp7.it/en/themarketingchannel/speed-to-lead-are-you-burning-your-leads-the-2025-data/
 
-Demo/sample data only where labelled. MIT License.
+Working tool: real inputs, browser-local save/history, JSON/CSV export, file import. Backend code included for server deployment. MIT License.
 
 ## Published industry research
 - Anthropic: integration 46%, cost 43%, data 42% barriers
