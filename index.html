@@ -11,7 +11,14 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <section class=grid><div class=glass><div class=kpi id=score>—</div>Lead score</div><div class=glass><div class=kpi id=route>—</div>Routed to</div><div class=glass><div class=kpi id=sla>5:00</div>SLA countdown</div></section>
 <section class=glass><h2>New lead intake</h2><label>Company</label><input id=co value="Acme Logistics"><label>Employees</label><input id=emp type=number value=250>
 <label>Budget (USD)</label><input id=bud type=number value=20000><label>Intent</label><select id=intent><option value=40>Demo request</option><option value=25>Pricing page</option><option value=10>Newsletter</option></select>
-<button onclick=run()>Score, route & start SLA</button><pre id=out></pre></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
+<button onclick=run()>Score, route & start SLA</button><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
+<div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
+<div><div class=kpi>43%</div>Cost barriers (Anthropic)</div>
+<div><div class=kpi>42%</div>Data barriers (Anthropic)</div>
+<div><div class=kpi>61%</div>Data failures (Boomi)</div>
+<div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
+<div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
 <p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>let reps=['Ayesha','Bilal','Chen'],i=0,timer;function run(){let s=Math.min(100,+intent.value+Math.min(30,emp.value/10)+Math.min(30,bud.value/1000));score.textContent=Math.round(s);route.textContent=reps[i++%3];
 out.textContent=JSON.stringify({company:co.value,score:Math.round(s),priority:s>75?'HOT - call in 5 min':s>50?'Warm - same day':'Nurture',dedupe_key:co.value.toLowerCase().replace(/\W/g,''),followups:['5m call','1h email','Day1 WhatsApp','Day3 case study','Day7 call','Day14 email','Day21 breakup']},null,2);
 let sec=300;clearInterval(timer);timer=setInterval(()=>{sec--;sla.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000)}run()</script></body></html>
