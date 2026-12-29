@@ -1,0 +1,1 @@
+const test=require("node:test");const assert=require("node:assert");const{scoreLead}=require("../src/score");test("hot lead",()=>{assert.equal(scoreLead({email:"a@b.com",budget:2000,timelineDays:7,company:"Acme"}).route,"hot")});test("invalid lead nurtured",()=>{assert.equal(scoreLead({}).route,"nurture")});

@@ -1,0 +1,1 @@
+function scoreLead(lead={}){let s=0;const r=[];if(lead.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)){s+=25;r.push("valid email")}if(lead.budget>=1000){s+=30;r.push("budget")}if(lead.timelineDays<=30){s+=25;r.push("urgent timeline")}if(lead.company){s+=20;r.push("company")}return{score:s,route:s>=70?"hot":s>=40?"warm":"nurture",reasons:r}}module.exports={scoreLead};
