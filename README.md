@@ -1,26 +1,28 @@
-# n8n Lead Automation
+# Speed-to-Lead Command Center
 
-Importable n8n workflow that receives a lead webhook, validates and scores it, routes hot leads instantly, and stores an audit record.
+![screenshot](assets/screenshot.svg)
 
-![Project screenshot](assets/screenshot.svg)
+## Industry problem
+Inbound leads die from slow response: research reports most B2B companies fail to respond within 5 minutes and many never reply, while follow-up stops after 1-2 touches.
+
+## Solution
+n8n workflow + webhook backend that dedupes, scores with time-decay, routes round-robin, starts a 5-minute SLA timer and schedules a 7-touch follow-up sequence.
 
 ## Architecture
-Webhook → Validate → Score → Route (hot/warm) → Notify → Audit log. Scoring logic is also extracted to `src/score.js` so it is unit-testable outside n8n.
+Webhook → idempotency/dedupe → score+decay → round-robin routing → CRM/Slack → SLA timer → 7-touch sequence with retry queue.
 
 ## Run
 ```bash
-docker compose up -d  # then import workflow/lead-automation.json in n8n
+node backend/server.js
+node tests/score.test.js
+# import workflow/lead-automation.json into n8n (docker compose up)
 ```
 
-## Test
-```bash
-node --test tests/*.test.js
-```
+## Live demo
+GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/n8n-lead-automation/
 
-## What this demonstrates
-- Production-style structure, validation and error handling
-- Automated tests with no paid service required for the demo
-- Clear configuration through environment variables where applicable
-- Honest scope: demo data is labelled and no fake customers or metrics are claimed
+## Research references
+- https://leadchaser.ai/pipeline-leakage-where-your-inbound-leads-actually-die-and-how-ai-prevents-it
+- https://warp7.it/en/themarketingchannel/speed-to-lead-are-you-burning-your-leads-the-2025-data/
 
-Built by Muhammad Umer Mubarik.
+Demo/sample data only where labelled. MIT License.

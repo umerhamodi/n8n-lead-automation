@@ -1,1 +1,1 @@
-const test=require("node:test");const assert=require("node:assert");const{scoreLead}=require("../src/score");test("hot lead",()=>{assert.equal(scoreLead({email:"a@b.com",budget:2000,timelineDays:7,company:"Acme"}).route,"hot")});test("invalid lead nurtured",()=>{assert.equal(scoreLead({}).route,"nurture")});
+const assert=require('assert');const {scoreLead}=require('../src/score');assert(scoreLead({intent:40,employees:250,budget:20000})>75);assert(scoreLead({})===0);console.log('ok')
